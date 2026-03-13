@@ -1,0 +1,21 @@
+server:
+  host: "127.0.0.1"
+  port: 8080
+
+storage:
+  logs_dir: "./logs"
+
+llm:
+  provider: "openai"
+  model: "gpt-4o-mini"
+  api_key_env: "OPENAI_API_KEY"
+
+scheduler:
+  enabled: true
+  jobs:
+    - name: "周报生成"
+      cron: "0 20 * * 0"
+      action: "weekly_summary"
+    - name: "月报生成"
+      cron: "0 20 28-31 * *"
+      action: "monthly_summary"
